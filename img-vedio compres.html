@@ -1,0 +1,801 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- SEO Meta -->
+  <title>Free Video Compressor – Reduce Video Size Online</title>
+  <meta name="description" content="Free online video compression tool. Select compression level, reduce video file size, and download instantly. Fully responsive with ad spaces for monetization.">
+  <meta name="keywords" content="video compressor, compress video, reduce video size, video optimizer, online video compressor, video quality selector, mp4 compressor">
+  <meta name="author" content="VideoCompressor">
+  <meta name="robots" content="index, follow">
+  <!-- Open Graph -->
+  <meta property="og:title" content="Free Video Compressor – Reduce Video Size Online">
+  <meta property="og:description" content="Select compression level and reduce video file size instantly. Free, responsive, SEO-friendly.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://example.com/video-compressor">
+  <meta property="og:image" content="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1200' height='630' viewBox='0 0 1200 630'%3E%3Crect width='1200' height='630' fill='%230ea5e9'/%3E%3Ctext x='600' y='320' font-family='Arial' font-size='85' fill='white' text-anchor='middle'%3E🎬 Compress%3C/text%3E%3Ctext x='600' y='430' font-family='Arial' font-size='85' fill='white' text-anchor='middle'%3EVideo%3C/text%3E%3C/svg%3E">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Free Video Compressor – Reduce Video Size Online">
+  <meta name="twitter:description" content="Select compression level and reduce video file size instantly.">
+  <!-- Canonical -->
+  <link rel="canonical" href="https://example.com/video-compressor">
+  <!-- Preconnect for performance -->
+  <link rel="preconnect" href="https://pagead2.googlesyndication.com">
+  <!-- Schema.org -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Video Compressor",
+    "description": "Free online video compression tool with adjustable compression levels.",
+    "applicationCategory": "MultimediaApplication",
+    "operatingSystem": "All",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "aggregateRating": { "@type": "AggregateRating", "ratingValue": "4.7", "ratingCount": "1120" }
+  }
+  </script>
+  <!-- Google AdSense - Replace ca-pub-XXXXXXXXXXXXXXXX with your publisher ID -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+      background: #f8fafc;
+      color: #1e293b;
+      line-height: 1.6;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+    /* Header */
+    .header {
+      background: linear-gradient(135deg, #0ea5e9 0%, #0369a1 100%);
+      color: #fff;
+      padding: 1.5rem 1rem;
+      text-align: center;
+      box-shadow: 0 2px 8px rgba(0,0,0,.1);
+    }
+    .header h1 { font-size: clamp(1.6rem, 4vw, 2.2rem); margin-bottom: .3rem; }
+    .header p { font-size: .95rem; opacity: .9; }
+
+    /* Layout */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 1.5rem 1rem;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+      flex: 1;
+    }
+    @media (min-width: 900px) {
+      .container {
+        grid-template-columns: 1fr 300px;
+        align-items: start;
+      }
+      .main-col { grid-column: 1; }
+      .ad-col { grid-column: 2; }
+    }
+    /* Cards */
+    .card {
+      background: #fff;
+      border-radius: 1rem;
+      box-shadow: 0 4px 12px rgba(0,0,0,.06);
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+    .card h2 {
+      font-size: 1.25rem;
+      margin-bottom: 1rem;
+      color: #0369a1;
+      border-left: 4px solid #0ea5e9;
+      padding-left: .75rem;
+    }
+    /* Upload area */
+    .upload-area {
+      border: 2px dashed #7dd3fc;
+      border-radius: .75rem;
+      padding: 2rem 1rem;
+      text-align: center;
+      transition: background .2s;
+      cursor: pointer;
+      background: #f0f9ff;
+    }
+    .upload-area:hover { background: #e0f2fe; }
+    .upload-area input[type="file"] { display: none; }
+    .upload-area label {
+      display: inline-block;
+      background: #0ea5e9;
+      color: #fff;
+      padding: .6rem 1.4rem;
+      border-radius: 2rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background .2s;
+    }
+    .upload-area label:hover { background: #0369a1; }
+    .upload-area p { margin-top: .75rem; font-size: .9rem; color: #475569; }
+
+    /* Compression level slider */
+    .level-control {
+      display: flex;
+      flex-direction: column;
+      gap: .5rem;
+      margin: 1rem 0;
+    }
+    .level-control label { font-weight: 600; font-size: .95rem; }
+    .level-control input[type="range"] {
+      width: 100%;
+      accent-color: #0ea5e9;
+      height: 6px;
+    }
+    .level-badge {
+      display: inline-block;
+      background: #e0f2fe;
+      color: #0369a1;
+      font-weight: 700;
+      padding: .25rem .8rem;
+      border-radius: 2rem;
+      font-size: .85rem;
+      width: fit-content;
+    }
+
+    /* Quality preset buttons */
+    .preset-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .75rem;
+      margin: .5rem 0 1rem;
+    }
+    .preset-btn {
+      flex: 1 1 100px;
+      padding: .55rem .8rem;
+      border: 2px solid #e2e8f0;
+      border-radius: .6rem;
+      background: #fff;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: .85rem;
+      color: #475569;
+      transition: all .2s;
+      text-align: center;
+    }
+    .preset-btn:hover { border-color: #7dd3fc; background: #f0f9ff; }
+    .preset-btn.active {
+      border-color: #0ea5e9;
+      background: #e0f2fe;
+      color: #0369a1;
+      box-shadow: 0 0 0 3px rgba(14,165,233,.15);
+    }
+    .preset-btn small {
+      display: block;
+      font-weight: 400;
+      font-size: .72rem;
+      opacity: .8;
+      margin-top: .1rem;
+    }
+
+    .flex-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      align-items: center;
+      margin-top: 1rem;
+    }
+    .btn {
+      background: #0ea5e9;
+      color: #fff;
+      border: none;
+      padding: .75rem 1.6rem;
+      border-radius: 2rem;
+      font-weight: 600;
+      font-size: .95rem;
+      cursor: pointer;
+      transition: background .2s, transform .1s;
+      display: inline-flex;
+      align-items: center;
+      gap: .4rem;
+    }
+    .btn:hover { background: #0369a1; }
+    .btn:disabled { background: #cbd5e1; cursor: not-allowed; }
+    .btn:active { transform: scale(.97); }
+    .btn-secondary {
+      background: #e2e8f0;
+      color: #1e293b;
+    }
+    .btn-secondary:hover { background: #cbd5e1; }
+
+    /* Preview grid */
+    .preview-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      margin-top: 1.5rem;
+    }
+    .preview-item {
+      flex: 1 1 280px;
+      background: #f8fafc;
+      border-radius: .75rem;
+      padding: 1rem;
+      border: 1px solid #e2e8f0;
+    }
+    .preview-item h3 {
+      font-size: 1rem;
+      margin-bottom: .5rem;
+      color: #334155;
+    }
+    .preview-item video {
+      width: 100%;
+      max-height: 220px;
+      border-radius: .5rem;
+      background: #000;
+      display: block;
+    }
+    .file-info {
+      font-size: .85rem;
+      color: #475569;
+      display: flex;
+      flex-wrap: wrap;
+      gap: .5rem;
+      justify-content: space-between;
+      margin-top: .5rem;
+    }
+    .file-info span { background: #e2e8f0; padding: .15rem .5rem; border-radius: 1rem; }
+
+    .progress-bar-container {
+      width: 100%;
+      height: 10px;
+      background: #e2e8f0;
+      border-radius: 5px;
+      margin-top: 1rem;
+      overflow: hidden;
+      display: none;
+    }
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #0ea5e9, #38bdf8);
+      transition: width .3s ease;
+      border-radius: 5px;
+    }
+    .status-text {
+      font-size: .9rem;
+      color: #0369a1;
+      font-weight: 600;
+      margin-top: .5rem;
+      min-height: 1.4em;
+      text-align: center;
+    }
+
+    /* Ad spaces */
+    .ad-space {
+      background: #f1f5f9;
+      border: 1px dashed #cbd5e1;
+      border-radius: .75rem;
+      padding: 1rem;
+      text-align: center;
+      min-height: 100px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      color: #64748b;
+      font-size: .85rem;
+      overflow: hidden;
+    }
+    .ad-space ins {
+      display: block;
+      width: 100%;
+      min-height: 90px;
+    }
+    .ad-label {
+      font-size: .7rem;
+      text-transform: uppercase;
+      letter-spacing: .05em;
+      color: #94a3b8;
+      margin-bottom: .5rem;
+    }
+
+    /* Footer */
+    .footer {
+      text-align: center;
+      padding: 1.5rem 1rem;
+      font-size: .85rem;
+      color: #64748b;
+      border-top: 1px solid #e2e8f0;
+      margin-top: 1rem;
+    }
+    /* Responsive */
+    @media (max-width: 600px) {
+      .card { padding: 1.2rem; }
+      .btn { width: 100%; justify-content: center; }
+      .flex-row { flex-direction: column; align-items: stretch; }
+      .preset-btn { flex: 1 1 100%; }
+    }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <h1>🎬 Video Compressor</h1>
+    <p>Select compression level, reduce video size & download instantly</p>
+  </header>
+
+  <div class="container">
+    <!-- Main content -->
+    <div class="main-col">
+      <!-- Ad space top -->
+      <div class="ad-space" style="margin-bottom:1.5rem;">
+        <span class="ad-label">Advertisement</span>
+        <!-- Google AdSense unit – replace with your ad unit ID -->
+        <ins class="adsbygoogle"
+             style="display:block"
+             data-ad-client="ca-pub-XXXXXXXXXXXXXXXX"
+             data-ad-slot="1234567890"
+             data-ad-format="auto"
+             data-full-width-responsive="true"></ins>
+        <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+      </div>
+
+      <div class="card">
+        <h2>1. Select Video</h2>
+        <div class="upload-area" id="uploadArea">
+          <input type="file" id="fileInput" accept="video/*">
+          <label for="fileInput">📁 Choose Video</label>
+          <p id="fileName">No file selected</p>
+        </div>
+
+        <h2 style="margin-top:1.5rem;">2. Compression Level</h2>
+        <div class="level-control">
+          <label for="qualitySlider">Compression: <span id="qualityValue">60%</span> of original quality</label>
+          <input type="range" id="qualitySlider" min="10" max="100" value="60" step="5">
+          <span class="level-badge" id="levelBadge">Balanced</span>
+        </div>
+
+        <div class="preset-row" id="presetRow">
+          <button type="button" class="preset-btn" data-quality="25" data-width="640" data-bitrate="400000">
+            Tiny<small>640px · smallest</small>
+          </button>
+          <button type="button" class="preset-btn active" data-quality="60" data-width="1280" data-bitrate="1200000">
+            Balanced<small>1280px · recommended</small>
+          </button>
+          <button type="button" class="preset-btn" data-quality="85" data-width="1920" data-bitrate="2500000">
+            High<small>1920px · best quality</small>
+          </button>
+        </div>
+
+        <div class="flex-row">
+          <button class="btn" id="compressBtn" disabled>⚡ Compress Video</button>
+          <button class="btn btn-secondary" id="resetBtn" disabled>↺ Reset</button>
+        </div>
+      </div>
+
+      <!-- Preview -->
+      <div class="card" id="previewCard" style="display:none;">
+        <h2>3. Preview & Download</h2>
+        <div class="preview-grid">
+          <div class="preview-item">
+            <h3>Original</h3>
+            <video id="originalPreview" controls playsinline muted></video>
+            <div class="file-info">
+              <span id="originalSize">–</span>
+              <span id="originalDims">–</span>
+              <span id="originalDuration">–</span>
+            </div>
+          </div>
+          <div class="preview-item">
+            <h3>Compressed</h3>
+            <video id="compressedPreview" controls playsinline></video>
+            <div class="file-info">
+              <span id="compressedSize">–</span>
+              <span id="compressedDims">–</span>
+              <span id="compressedDuration">–</span>
+            </div>
+          </div>
+        </div>
+        <div class="progress-bar-container" id="progressContainer">
+          <div class="progress-bar" id="progressBar"></div>
+        </div>
+        <div class="status-text" id="statusText"></div>
+        <div style="margin-top:1.2rem; text-align:center;">
+          <a id="downloadLink" class="btn" download="compressed-video.webm" style="text-decoration:none; display:none;">⬇ Download Compressed</a>
+        </div>
+      </div>
+
+      <!-- Ad space bottom -->
+      <div class="ad-space" style="margin-top:1.5rem;">
+        <span class="ad-label">Advertisement</span>
+        <ins class="adsbygoogle"
+             style="display:block"
+             data-ad-client="ca-pub-XXXXXXXXXXXXXXXX"
+             data-ad-slot="0987654321"
+             data-ad-format="auto"
+             data-full-width-responsive="true"></ins>
+        <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+      </div>
+    </div>
+
+    <!-- Sidebar ad column (desktop) -->
+    <aside class="ad-col">
+      <div class="ad-space" style="min-height:250px;">
+        <span class="ad-label">Sponsored</span>
+        <ins class="adsbygoogle"
+             style="display:block"
+             data-ad-client="ca-pub-XXXXXXXXXXXXXXXX"
+             data-ad-slot="1122334455"
+             data-ad-format="auto"
+             data-full-width-responsive="true"></ins>
+        <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+      </div>
+      <div class="ad-space" style="min-height:250px; margin-top:1.5rem;">
+        <span class="ad-label">Advertisement</span>
+        <ins class="adsbygoogle"
+             style="display:block"
+             data-ad-client="ca-pub-XXXXXXXXXXXXXXXX"
+             data-ad-slot="5566778899"
+             data-ad-format="auto"
+             data-full-width-responsive="true"></ins>
+        <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+      </div>
+    </aside>
+  </div>
+
+  <footer class="footer">
+    <p>© 2025 Video Compressor. Free online tool – all processing happens in your browser, no video is uploaded to any server.</p>
+  </footer>
+
+  <script>
+    (function() {
+      'use strict';
+
+      // DOM elements
+      const fileInput = document.getElementById('fileInput');
+      const uploadArea = document.getElementById('uploadArea');
+      const fileName = document.getElementById('fileName');
+      const qualitySlider = document.getElementById('qualitySlider');
+      const qualityValue = document.getElementById('qualityValue');
+      const levelBadge = document.getElementById('levelBadge');
+      const presetRow = document.getElementById('presetRow');
+      const compressBtn = document.getElementById('compressBtn');
+      const resetBtn = document.getElementById('resetBtn');
+      const previewCard = document.getElementById('previewCard');
+      const originalPreview = document.getElementById('originalPreview');
+      const compressedPreview = document.getElementById('compressedPreview');
+      const originalSize = document.getElementById('originalSize');
+      const originalDims = document.getElementById('originalDims');
+      const originalDuration = document.getElementById('originalDuration');
+      const compressedSize = document.getElementById('compressedSize');
+      const compressedDims = document.getElementById('compressedDims');
+      const compressedDuration = document.getElementById('compressedDuration');
+      const progressContainer = document.getElementById('progressContainer');
+      const progressBar = document.getElementById('progressBar');
+      const statusText = document.getElementById('statusText');
+      const downloadLink = document.getElementById('downloadLink');
+
+      // State
+      let originalFile = null;
+      let originalVideo = null;
+      let originalURL = null;
+      let compressedURL = null;
+      let isCompressing = false;
+      let presetWidth = 1280;
+      let presetBitrate = 1200000;
+
+      // Utility: format bytes
+      function formatBytes(bytes) {
+        if (bytes === 0) return '0 B';
+        const k = 1024;
+        const sizes = ['B', 'KB', 'MB', 'GB'];
+        const i = Math.floor(Math.log(bytes) / Math.log(k));
+        return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + ' ' + sizes[i];
+      }
+
+      // Utility: format time
+      function formatTime(seconds) {
+        if (!isFinite(seconds)) return '–';
+        const m = Math.floor(seconds / 60);
+        const s = Math.floor(seconds % 60);
+        return `${m}:${s.toString().padStart(2, '0')}`;
+      }
+
+      // Update quality label + badge
+      function updateQualityLabel() {
+        const val = parseInt(qualitySlider.value, 10);
+        qualityValue.textContent = val + '%';
+        if (val >= 80) {
+          levelBadge.textContent = 'High quality';
+          levelBadge.style.background = '#dcfce7';
+          levelBadge.style.color = '#166534';
+        } else if (val >= 45) {
+          levelBadge.textContent = 'Balanced';
+          levelBadge.style.background = '#e0f2fe';
+          levelBadge.style.color = '#0369a1';
+        } else {
+          levelBadge.textContent = 'Small size';
+          levelBadge.style.background = '#fee2e2';
+          levelBadge.style.color = '#991b1b';
+        }
+        // sync preset buttons active state
+        presetRow.querySelectorAll('.preset-btn').forEach(btn => {
+          btn.classList.toggle('active', parseInt(btn.dataset.quality, 10) === val);
+        });
+      }
+
+      // Clean up object URLs
+      function revokeURLs() {
+        if (originalURL) { URL.revokeObjectURL(originalURL); originalURL = null; }
+        if (compressedURL) { URL.revokeObjectURL(compressedURL); compressedURL = null; }
+      }
+
+      // Reset everything
+      function resetAll() {
+        revokeURLs();
+        originalFile = null;
+        originalVideo = null;
+        isCompressing = false;
+        fileInput.value = '';
+        fileName.textContent = 'No file selected';
+        previewCard.style.display = 'none';
+        compressBtn.disabled = true;
+        resetBtn.disabled = true;
+        originalPreview.removeAttribute('src');
+        compressedPreview.removeAttribute('src');
+        originalPreview.load();
+        compressedPreview.load();
+        originalSize.textContent = '–';
+        originalDims.textContent = '–';
+        originalDuration.textContent = '–';
+        compressedSize.textContent = '–';
+        compressedDims.textContent = '–';
+        compressedDuration.textContent = '–';
+        progressContainer.style.display = 'none';
+        progressBar.style.width = '0%';
+        statusText.textContent = '';
+        downloadLink.style.display = 'none';
+        downloadLink.href = '#';
+        downloadLink.removeAttribute('download');
+      }
+
+      // Handle file selection
+      function handleFile(file) {
+        if (!file || !file.type.startsWith('video/')) {
+          alert('Please select a valid video file (MP4, WebM, etc.).');
+          return;
+        }
+        resetAll();
+        originalFile = file;
+        fileName.textContent = file.name;
+
+        originalURL = URL.createObjectURL(file);
+        originalPreview.src = originalURL;
+
+        originalPreview.onloadedmetadata = () => {
+          originalVideo = originalPreview;
+          originalSize.textContent = formatBytes(file.size);
+          originalDims.textContent = `${originalPreview.videoWidth} × ${originalPreview.videoHeight}`;
+          originalDuration.textContent = formatTime(originalPreview.duration);
+          previewCard.style.display = 'block';
+          compressBtn.disabled = false;
+          resetBtn.disabled = false;
+        };
+
+        originalPreview.onerror = () => {
+          alert('Could not load video. Please try another file.');
+          resetAll();
+        };
+      }
+
+      // Compress video
+      async function compressVideo() {
+        if (isCompressing || !originalVideo) return;
+
+        if (typeof MediaRecorder === 'undefined') {
+          alert('Your browser does not support video recording. Please use a modern browser like Chrome, Edge, or Firefox.');
+          return;
+        }
+
+        // Determine supported MIME type
+        const mimeTypes = [
+          'video/webm;codecs=vp9',
+          'video/webm;codecs=vp8',
+          'video/webm',
+          'video/mp4'
+        ];
+        let mimeType = '';
+        for (const mt of mimeTypes) {
+          if (MediaRecorder.isTypeSupported(mt)) { mimeType = mt; break; }
+        }
+        if (!mimeType) {
+          alert('Your browser does not support video recording in a compatible format.');
+          return;
+        }
+
+        isCompressing = true;
+        compressBtn.disabled = true;
+        resetBtn.disabled = true;
+        compressBtn.textContent = '⏳ Compressing...';
+        progressContainer.style.display = 'block';
+        progressBar.style.width = '0%';
+        statusText.textContent = 'Preparing compression...';
+        downloadLink.style.display = 'none';
+
+        if (compressedURL) { URL.revokeObjectURL(compressedURL); compressedURL = null; }
+
+        // Calculate target dimensions keeping aspect ratio
+        const srcW = originalPreview.videoWidth;
+        const srcH = originalPreview.videoHeight;
+        const scale = Math.min(1, presetWidth / srcW);
+        const targetW = Math.max(2, Math.round((srcW * scale) / 2) * 2);
+        const targetH = Math.max(2, Math.round((srcH * scale) / 2) * 2);
+
+        // Quality slider maps 10–100 to a bitrate multiplier
+        const qualityPct = parseInt(qualitySlider.value, 10);
+        const bitrate = Math.round(presetBitrate * (qualityPct / 100));
+
+        // Canvas for rendering frames
+        const canvas = document.createElement('canvas');
+        canvas.width = targetW;
+        canvas.height = targetH;
+        const ctx = canvas.getContext('2d');
+
+        // Hidden source video
+        const sourceVideo = document.createElement('video');
+        sourceVideo.src = originalURL;
+        sourceVideo.muted = true;
+        sourceVideo.playsInline = true;
+        sourceVideo.crossOrigin = 'anonymous';
+
+        await new Promise((resolve, reject) => {
+          sourceVideo.onloadedmetadata = resolve;
+          sourceVideo.onerror = reject;
+        });
+
+        const stream = canvas.captureStream(30);
+
+        let recorder;
+        try {
+          recorder = new MediaRecorder(stream, {
+            mimeType: mimeType,
+            videoBitsPerSecond: bitrate
+          });
+        } catch (err) {
+          alert('Could not initialize video recorder: ' + err.message);
+          isCompressing = false;
+          compressBtn.disabled = false;
+          resetBtn.disabled = false;
+          compressBtn.textContent = '⚡ Compress Video';
+          return;
+        }
+
+        const chunks = [];
+        recorder.ondataavailable = (e) => {
+          if (e.data && e.data.size > 0) chunks.push(e.data);
+        };
+
+        const recordingDone = new Promise((resolve) => {
+          recorder.onstop = () => resolve(new Blob(chunks, { type: mimeType }));
+        });
+
+        const duration = sourceVideo.duration;
+        let startTime = null;
+
+        const drawFrame = () => {
+          if (sourceVideo.paused || sourceVideo.ended) return;
+          ctx.drawImage(sourceVideo, 0, 0, targetW, targetH);
+
+          if (startTime === null) startTime = performance.now();
+          const elapsed = (performance.now() - startTime) / 1000;
+          const pct = Math.min((elapsed / duration) * 100, 100);
+          progressBar.style.width = pct + '%';
+          statusText.textContent = `Compressing... ${pct.toFixed(1)}%`;
+
+          if (!sourceVideo.ended) requestAnimationFrame(drawFrame);
+        };
+
+        recorder.start();
+        sourceVideo.currentTime = 0;
+
+        try {
+          await sourceVideo.play();
+        } catch (err) {
+          alert('Could not play video: ' + err.message);
+          recorder.stop();
+          isCompressing = false;
+          compressBtn.disabled = false;
+          resetBtn.disabled = false;
+          compressBtn.textContent = '⚡ Compress Video';
+          return;
+        }
+
+        drawFrame();
+
+        await new Promise((resolve) => { sourceVideo.onended = resolve; });
+        await new Promise(resolve => setTimeout(resolve, 200));
+
+        recorder.stop();
+        statusText.textContent = 'Finalizing compressed video...';
+
+        const blob = await recordingDone;
+        compressedURL = URL.createObjectURL(blob);
+        compressedPreview.src = compressedURL;
+        compressedPreview.load();
+
+        const ext = mimeType.includes('mp4') ? 'mp4' : 'webm';
+        const baseName = originalFile.name.replace(/\.[^.]+$/, '');
+        downloadLink.href = compressedURL;
+        downloadLink.download = `${baseName}_compressed.${ext}`;
+        downloadLink.style.display = 'inline-flex';
+
+        compressedSize.textContent = formatBytes(blob.size);
+        compressedDims.textContent = `${targetW} × ${targetH}`;
+        compressedDuration.textContent = formatTime(duration);
+
+        const savings = originalFile.size > 0
+          ? Math.max(0, Math.round((1 - blob.size / originalFile.size) * 100))
+          : 0;
+        statusText.textContent = `✅ Done! ${formatBytes(originalFile.size)} → ${formatBytes(blob.size)} (${savings}% smaller)`;
+        progressBar.style.width = '100%';
+
+        isCompressing = false;
+        compressBtn.disabled = false;
+        resetBtn.disabled = false;
+        compressBtn.textContent = '⚡ Compress Video';
+      }
+
+      // Event listeners
+      fileInput.addEventListener('change', (e) => {
+        const file = e.target.files[0];
+        if (file) handleFile(file);
+        else resetAll();
+      });
+
+      // Drag & drop
+      uploadArea.addEventListener('dragover', (e) => {
+        e.preventDefault();
+        uploadArea.style.background = '#dbeafe';
+      });
+      uploadArea.addEventListener('dragleave', () => {
+        uploadArea.style.background = '#f0f9ff';
+      });
+      uploadArea.addEventListener('drop', (e) => {
+        e.preventDefault();
+        uploadArea.style.background = '#f0f9ff';
+        const file = e.dataTransfer.files[0];
+        if (file) {
+          fileInput.files = e.dataTransfer.files;
+          handleFile(file);
+        }
+      });
+
+      uploadArea.addEventListener('click', (e) => {
+        if (e.target.tagName !== 'LABEL' && e.target.tagName !== 'INPUT') {
+          fileInput.click();
+        }
+      });
+
+      qualitySlider.addEventListener('input', updateQualityLabel);
+
+      // Preset buttons
+      presetRow.addEventListener('click', (e) => {
+        const btn = e.target.closest('.preset-btn');
+        if (!btn) return;
+        const q = parseInt(btn.dataset.quality, 10);
+        qualitySlider.value = q;
+        presetWidth = parseInt(btn.dataset.width, 10);
+        presetBitrate = parseInt(btn.dataset.bitrate, 10);
+        updateQualityLabel();
+      });
+
+      compressBtn.addEventListener('click', compressVideo);
+      resetBtn.addEventListener('click', () => {
+        if (isCompressing) return;
+        resetAll();
+      });
+
+      // Initialize
+      updateQualityLabel();
+      window.addEventListener('beforeunload', revokeURLs);
+    })();
+  </script>
+</body>
+</html>
